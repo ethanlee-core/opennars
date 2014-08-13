@@ -25,7 +25,7 @@ import nars.operator.Operator;
 import nars.storage.Memory;
 
 /**
- * Register a new operator
+ * Register a new operator when the system is running
  */
 public class Register extends Operator {
 
