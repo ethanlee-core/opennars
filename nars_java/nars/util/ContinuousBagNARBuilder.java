@@ -1,6 +1,6 @@
 package nars.util;
 
-import nars.core.DefaultNARBuilder;
+import nars.core.build.DefaultNARBuilder;
 import nars.core.Param;
 import nars.core.Parameters;
 import nars.entity.Concept;
