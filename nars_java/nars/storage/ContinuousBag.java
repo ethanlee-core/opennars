@@ -6,9 +6,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-import nars.entity.Item;
-import nars.storage.AbstractBag;
 import nars.core.Memory;
+import nars.entity.Item;
 import nars.util.SortedItemList;
 
 
@@ -131,7 +130,7 @@ public class ContinuousBag<E extends Item> extends AbstractBag<E> {
      */
     @Override
     public int size() {
-        return nameTable.size();
+        return items.size();
     }
 
     /**
@@ -214,11 +213,8 @@ public class ContinuousBag<E extends Item> extends AbstractBag<E> {
     public E takeOut(boolean removeFromNameTable) {
         if (size()==0) return null; // empty bag                
         
-        final E selected = takeOutIndex( nextRemovalIndex() );
+        final E selected = takeOutIndex( nextRemovalIndex(), removeFromNameTable );
         
-        if (removeFromNameTable) {
-            nameTable.remove(selected.getKey());
-        }
         return selected;
     }
     
@@ -300,7 +296,7 @@ public class ContinuousBag<E extends Item> extends AbstractBag<E> {
         E oldItem = null;
         
         if (size() > capacity) {      // the bag is full            
-            oldItem = takeOutIndex(0);
+            oldItem = takeOutIndex(0, true);
         }
         
         items.add(newItem);
@@ -318,10 +314,15 @@ public class ContinuousBag<E extends Item> extends AbstractBag<E> {
      * @param level The current level
      * @return The first Item
      */
-    private E takeOutIndex(final int index) {
+    private E takeOutIndex(final int index, final boolean removeFromNameTable) {
         //final E selected = (index == 0) ? items.removeFirst() : items.remove(index);
         final E selected = items.remove(index);        
         addToMass(-(selected.budget.getPriority()));
+                
+        if (removeFromNameTable) {
+            nameTable.remove(selected.getKey());
+        }
+        
         return selected;
     }
 
