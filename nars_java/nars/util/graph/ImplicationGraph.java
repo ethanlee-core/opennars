@@ -13,8 +13,8 @@ import nars.language.Statement;
 
 public class ImplicationGraph extends SentenceGraph {
 
-    float minConfidence = 0.1f;
-    float minFreq = 0.1f;
+    float minConfidence = 0.01f;
+    float minFreq = 0.01f;
 
     public ImplicationGraph(NAR nar) {
         super(nar);
