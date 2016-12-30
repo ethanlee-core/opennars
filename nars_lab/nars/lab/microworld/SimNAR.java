@@ -264,6 +264,7 @@ public class SimNAR extends Frame {
                 @Override
                 public List<Task> execute(Operation operation, Term[] args, Memory memory) {
                     lastAction = 1;
+                    memory.allowExecution = false;
                     System.out.println("NAR decide left");
                     return null;
                 }
@@ -276,6 +277,7 @@ public class SimNAR extends Frame {
                 @Override
                 public List<Task> execute(Operation operation, Term[] args, Memory memory) {
                     lastAction = 2;
+                    memory.allowExecution = false;
                     System.out.println("NAR decide right");
                     return null;
                 }
@@ -294,7 +296,7 @@ public class SimNAR extends Frame {
                 }
                 lastAction = 0;
                 k++;
-                if(k%8==0) {
+                if(k%4==0) {
                     nar.addInput("<SELF --> [good]>! :|:");
                     //System.out.println("food urge input");
                 }
@@ -307,17 +309,19 @@ public class SimNAR extends Frame {
                     nar.addInput("(--,<SELF --> [good]>). :|:");
                 }
                 
-                nar.step(1000);
+                nar.step(500);
 
                 if(lastAction==0 && random(1.0f)<Alpha) { //if NAR hasn't decided chose a random action
                     lastAction = (int)random((float)nActions);
                     if(lastAction == 1) {
                         //System.out.println("random left");
-                        nar.addInput("Left(SELF). :|:");
+                        nar.executeDummyDecision("Right(SELF)");
+                       // nar.addInput("Left(SELF). :|:");
                     }
                     if(lastAction == 2) {
                         //System.out.println("random right");
-                        nar.addInput("Right(SELF). :|:");
+                        nar.executeDummyDecision("Left(SELF)");
+                       /// nar.addInput("Right(SELF). :|:");
                     }
                 }
 
